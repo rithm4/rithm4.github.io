@@ -1,0 +1,90 @@
+<!doctype html>
+<!--
+  Previzualizarea chatului din CRM (Chat site → Setări): o pagină de site oarecare, cu bulina adevărată (asistent.js în
+  modul data-preview). Setările vin din CRM prin postMessage; nimic nu pleacă spre funcție și nu se ține minte.
+-->
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Previzualizare chat</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #f3f4f6;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      }
+      /* fără bară de derulare în previzualizare (se vedea în dreapta „ecranului”) */
+      html {
+        overflow: hidden;
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 18px 24px;
+        background: #fff;
+        border-bottom: 1px solid #e5e7eb;
+      }
+      .logo {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: #d1d5db;
+      }
+      .line {
+        height: 10px;
+        border-radius: 6px;
+        background: #e5e7eb;
+      }
+      .hero {
+        margin: 28px 24px 0;
+        padding: 34px 28px;
+        border-radius: 22px;
+        background: linear-gradient(135deg, #e5e7eb, #f9fafb);
+        display: grid;
+        gap: 14px;
+      }
+      .hero .big {
+        height: 22px;
+        width: 70%;
+        background: #d1d5db;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 16px;
+        margin: 24px;
+      }
+      .card {
+        height: 150px;
+        border-radius: 18px;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bar">
+      <span class="logo"></span>
+      <span class="line" style="width: 120px"></span>
+      <span class="line" style="width: 60px; margin-left: auto"></span>
+      <span class="line" style="width: 60px"></span>
+    </div>
+    <div class="hero">
+      <span class="line big"></span>
+      <span class="line" style="width: 85%"></span>
+      <span class="line" style="width: 60%"></span>
+    </div>
+    <div class="cards">
+      <div class="card"></div>
+      <div class="card"></div>
+      <div class="card"></div>
+      <div class="card"></div>
+    </div>
+    <script src="/asistent.js" data-preview async></script>
+  </body>
+</html>
